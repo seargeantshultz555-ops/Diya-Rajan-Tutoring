@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tutoring — English, History & Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #1C1C1E;
+      --bg:       #F9F6F1;
+      --bg2:      #F2EEE8;
+      --sage:     #7A9E87;
+      --terra:    #C4704A;
+      --muted:    #6B6B6B;
+      --rule:     #DDD8D0;
+      --radius:   6px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      padding: 22px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem; color: var(--ink); text-decoration: none;
+    }
+    nav ul { list-style: none; display: flex; gap: 32px; align-items: center; }
+    nav ul a {
+      text-decoration: none; font-size: .9rem; font-weight: 500;
+      color: var(--muted); transition: color .2s; letter-spacing: .01em;
+    }
+    nav ul a:hover { color: var(--ink); }
+    .nav-book {
+      color: var(--bg) !important;
+      background: var(--ink);
+      padding: 9px 22px; border-radius: 50px;
+      font-size: .88rem !important;
+      transition: background .2s !important;
+    }
+    .nav-book:hover { background: #3a3a3a !important; color: var(--bg) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 780px; margin: 0 auto;
+      padding: 96px 48px 80px;
+    }
+    .hero-eyebrow {
+      font-size: .82rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--terra);
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      line-height: 1.12; font-weight: 400;
+      margin-bottom: 28px; color: var(--ink);
+    }
+    .hero h1 em { font-style: italic; }
+    .hero-body {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 560px; line-height: 1.75; margin-bottom: 44px;
+    }
+    .hero-links { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+    .btn-dark {
+      background: var(--ink); color: var(--bg);
+      padding: 13px 30px; border-radius: 50px;
+      font-size: .95rem; font-weight: 500;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-dark:hover { background: #3a3a3a; }
+    .btn-outline {
+      background: transparent; color: var(--ink);
+      padding: 13px 30px; border-radius: 50px;
+      font-size: .95rem; font-weight: 500;
+      text-decoration: none; border: 1.5px solid var(--ink); cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--bg); }
+
+    /* ── DIVIDER ── */
+    .divider { border: none; border-top: 1px solid var(--rule); }
+
+    /* ── ABOUT ── */
+    .about {
+      max-width: 780px; margin: 0 auto;
+      padding: 72px 48px;
+      display: grid; grid-template-columns: 160px 1fr; gap: 56px; align-items: start;
+    }
+    .about-photo {
+      width: 160px; height: 160px; border-radius: 50%;
+      background: var(--bg2);
+      border: 3px solid var(--rule);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .about-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.9rem; font-weight: 400;
+      margin-bottom: 16px; line-height: 1.25;
+    }
+    .about-text p {
+      color: var(--muted); line-height: 1.8; margin-bottom: 14px; font-size: .97rem;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text strong { color: var(--ink); font-weight: 600; }
+
+    /* ── SUBJECTS ── */
+    #subjects { background: var(--bg2); }
+    .subjects-wrap {
+      max-width: 780px; margin: 0 auto; padding: 72px 48px;
+    }
+    .section-header { margin-bottom: 48px; }
+    .section-header h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem; font-weight: 400; margin-bottom: 10px;
+    }
+    .section-header p { color: var(--muted); font-size: .97rem; }
+
+    .subject-row {
+      padding: 32px 0;
+      border-top: 1px solid var(--rule);
+      display: grid; grid-template-columns: 180px 1fr; gap: 32px;
+    }
+    .subject-row:last-child { border-bottom: 1px solid var(--rule); }
+    .subject-label {
+      font-weight: 600; font-size: .92rem; padding-top: 2px;
+      color: var(--ink);
+    }
+    .subject-detail h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem; font-weight: 400; margin-bottom: 8px;
+    }
+    .subject-detail p { color: var(--muted); font-size: .93rem; line-height: 1.75; }
+    .subject-tags {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+    }
+    .tag {
+      font-size: .8rem; font-weight: 500; padding: 4px 12px;
+      border: 1px solid var(--rule); border-radius: 50px;
+      color: var(--muted); background: var(--bg);
+    }
+
+    /* ── GUIDES ── */
+    #guides { background: var(--bg); }
+    .guides-wrap { max-width: 780px; margin: 0 auto; padding: 72px 48px; }
+
+    .guide-row {
+      display: flex; align-items: baseline;
+      justify-content: space-between; gap: 24px;
+      padding: 28px 0; border-top: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+    .guide-row:last-of-type { border-bottom: 1px solid var(--rule); }
+    .guide-main { flex: 1; min-width: 200px; }
+    .guide-main h3 {
+      font-size: 1rem; font-weight: 600; margin-bottom: 5px;
+    }
+    .guide-main p { font-size: .88rem; color: var(--muted); line-height: 1.65; }
+    .guide-right {
+      display: flex; align-items: center; gap: 20px; flex-shrink: 0;
+    }
+    .guide-price { font-size: 1rem; font-weight: 600; color: var(--ink); }
+    .btn-buy {
+      font-size: .85rem; font-weight: 600;
+      padding: 8px 20px; border-radius: 50px;
+      background: transparent; border: 1.5px solid var(--ink);
+      color: var(--ink); cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .btn-buy:hover { background: var(--ink); color: var(--bg); }
+
+    /* ── AVAILABILITY ── */
+    #availability { background: var(--bg2); }
+    .avail-wrap { max-width: 780px; margin: 0 auto; padding: 72px 48px; }
+
+    .avail-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 0;
+      border: 1px solid var(--rule); border-radius: var(--radius);
+      overflow: hidden; margin-top: 40px;
+    }
+    .avail-col {
+      padding: 28px 28px 32px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .avail-col:nth-child(2n) { border-right: none; }
+    .avail-col:nth-last-child(-n+2) { border-bottom: none; }
+    .avail-col h3 {
+      font-weight: 600; font-size: .95rem; margin-bottom: 18px;
+    }
+    .slot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: .88rem;
+    }
+    .slot:last-child { border-bottom: none; }
+    .slot-time { color: var(--muted); }
+    .slot-open  { color: var(--sage); font-weight: 600; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+    .slot-taken { color: #b0b0b0;   font-weight: 600; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+
+    .avail-note {
+      margin-top: 28px; font-size: .9rem; color: var(--muted);
+    }
+    .avail-note a { color: var(--terra); text-decoration: none; font-weight: 500; }
+    .avail-note a:hover { text-decoration: underline; }
+
+    /* ── BOOK ── */
+    #book { background: var(--bg); }
+    .book-wrap { max-width: 780px; margin: 0 auto; padding: 72px 48px; }
+
+    .book-intro { margin-bottom: 48px; }
+    .book-intro h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem; font-weight: 400; margin-bottom: 12px;
+    }
+    .book-intro p { color: var(--muted); font-size: .97rem; max-width: 500px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label {
+      font-size: .82rem; font-weight: 600; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .form-field input, .form-field select, .form-field textarea {
+      padding: 12px 14px; border-radius: var(--radius);
+      border: 1px solid var(--rule);
+      font-family: 'Inter', sans-serif; font-size: .95rem;
+      background: var(--bg2); color: var(--ink);
+      outline: none; transition: border-color .2s;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: var(--sage);
+    }
+    .form-field textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      margin-top: 24px;
+      background: var(--ink); color: var(--bg);
+      padding: 14px 36px; border-radius: 50px;
+      font-size: .95rem; font-weight: 500;
+      border: none; cursor: pointer;
+      transition: background .2s;
+    }
+    .form-submit:hover { background: #3a3a3a; }
+
+    .success-msg {
+      display: none; margin-bottom: 24px;
+      padding: 14px 18px; border-radius: var(--radius);
+      background: #EAF4ED; border: 1px solid #B2D9BB;
+      color: #2D6A3F; font-size: .92rem; font-weight: 500;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(28,28,30,.5); z-index: 200;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--bg); border-radius: 12px;
+      padding: 44px 40px; max-width: 400px; width: 92%;
+      box-shadow: 0 24px 64px rgba(0,0,0,.18);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 18px; right: 20px;
+      font-size: 1.1rem; cursor: pointer;
+      background: none; border: none; color: var(--muted);
+    }
+    .modal h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem; font-weight: 400; margin-bottom: 8px;
+    }
+    .modal-sub { color: var(--muted); font-size: .9rem; margin-bottom: 28px; line-height: 1.6; }
+    .modal input {
+      width: 100%; padding: 11px 14px; border-radius: var(--radius);
+      border: 1px solid var(--rule);
+      font-family: 'Inter', sans-serif; font-size: .93rem;
+      background: var(--bg2); color: var(--ink);
+      outline: none; margin-bottom: 12px; transition: border-color .2s;
+    }
+    .modal input:focus { border-color: var(--sage); }
+    .modal-submit {
+      width: 100%; background: var(--ink); color: var(--bg);
+      padding: 13px; border-radius: 50px;
+      font-size: .95rem; font-weight: 500;
+      border: none; cursor: pointer; transition: background .2s;
+    }
+    .modal-submit:hover { background: #3a3a3a; }
+    .modal-success {
+      display: none; margin-bottom: 16px;
+      padding: 12px 16px; border-radius: var(--radius);
+      background: #EAF4ED; border: 1px solid #B2D9BB;
+      color: #2D6A3F; font-size: .88rem; font-weight: 500;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 36px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1rem; color: var(--ink);
+    }
+    .footer-right { font-size: .85rem; color: var(--muted); }
+    .footer-right a { color: var(--terra); text-decoration: none; font-weight: 500; }
+    .footer-right a:hover { text-decoration: underline; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      nav { padding: 18px 24px; }
+      nav ul { gap: 18px; }
+      .hero, .about, .subjects-wrap, .guides-wrap, .avail-wrap, .book-wrap {
+        padding-left: 24px; padding-right: 24px;
+      }
+      .hero { padding-top: 64px; padding-bottom: 56px; }
+      .about { grid-template-columns: 1fr; gap: 28px; }
+      .about-photo { width: 100px; height: 100px; font-size: 2.5rem; }
+      .subject-row { grid-template-columns: 1fr; gap: 10px; }
+      .avail-grid { grid-template-columns: 1fr; }
+      .avail-col { border-right: none !important; }
+      .avail-col:last-child { border-bottom: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-name">Your Name</a>
+  <ul>
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#guides">Study Guides</a></li>
+    <li><a href="#availability">Availability</a></li>
+    <li><a href="#book" class="nav-book">Book a session</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Independent Tutor · English, History & Math</p>
+  <h1>I help students actually <em>understand</em> the material.</h1>
+  <p class="hero-body">
+    I'm a one-on-one tutor based online. Whether you're struggling to keep up, prepping for an AP exam, or just need someone to explain calculus in plain English — I can help. No tutoring centers, no rotating staff. Just me, working with you.
+  </p>
+  <div class="hero-links">
+    <a href="#book" class="btn-dark">Book a session</a>
+    <a href="#subjects" class="btn-outline">See what I teach</a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<div class="about">
+  <div class="about-photo">🙂</div>
+  <div class="about-text">
+    <h2>Hi, I'm [Your Name].</h2>
+    <p>
+      I've been tutoring students in English, History, and Math for several years. I started because I remember what it felt like to sit in class and not quite follow — and then have no one to ask who had time to really explain it.
+    </p>
+    <p>
+      I work with middle school and high school students, mostly on the subjects they find most frustrating. My approach is pretty simple: I figure out where the gap actually is, and we fill it in. I don't move on until it makes sense.
+    </p>
+    <p>
+      <strong>Every student I work with gets my full attention</strong> — I keep my schedule intentionally small so I can do this well.
+    </p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SUBJECTS -->
+<section id="subjects">
+  <div class="subjects-wrap">
+    <div class="section-header">
+      <h2>What I teach</h2>
+      <p>I only take students in subjects I know well. Here's what I cover and how I approach each one.</p>
+    </div>
+
+    <div class="subject-row">
+      <div class="subject-label">English</div>
+      <div class="subject-detail">
+        <h3>English Language & Literature</h3>
+        <p>Most of my English students come to me stuck on essays — they have ideas but can't get them onto the page in a way that works. We slow down, figure out where it breaks down, and build the skill from there. I also work on reading comprehension, close analysis, and grammar when needed.</p>
+        <div class="subject-tags">
+          <span class="tag">Essay writing</span>
+          <span class="tag">Literary analysis</span>
+          <span class="tag">Grammar & style</span>
+          <span class="tag">Reading comprehension</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subject-row">
+      <div class="subject-label">AP History</div>
+      <div class="subject-detail">
+        <h3>AP World History & AP US History</h3>
+        <p>The AP History exams are less about memorizing facts and more about writing under pressure with specific structures. I've worked through a lot of DBQs and LEQs with students and I know exactly where most people lose points. We work on both content and technique.</p>
+        <div class="subject-tags">
+          <span class="tag">DBQ writing</span>
+          <span class="tag">LEQ & SAQ</span>
+          <span class="tag">Period content review</span>
+          <span class="tag">Exam strategy</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subject-row">
+      <div class="subject-label">Math</div>
+      <div class="subject-detail">
+        <h3>Math through Calculus 2</h3>
+        <p>I work with students from Algebra I all the way through Calc 2. A lot of calc struggles trace back to gaps in precalc or trig, so I'm always willing to go back and fill those in first. I explain things multiple ways until one of them lands.</p>
+        <div class="subject-tags">
+          <span class="tag">Algebra I & II</span>
+          <span class="tag">Pre-calculus</span>
+          <span class="tag">Trigonometry</span>
+          <span class="tag">Calculus 1 & 2</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STUDY GUIDES -->
+<section id="guides">
+  <div class="guides-wrap">
+    <div class="section-header">
+      <h2>Study guides</h2>
+      <p>PDF guides I've written myself. Useful on their own, or as reference material alongside sessions.</p>
+    </div>
+
+    <div class="guide-row">
+      <div class="guide-main">
+        <h3>Essay Writing Toolkit</h3>
+        <p>Thesis formulas, paragraph structure, transitions, and a revision checklist. Covers most essay types you'll encounter in high school English.</p>
+      </div>
+      <div class="guide-right">
+        <span class="guide-price">$7</span>
+        <button class="btn-buy" onclick="openModal('Essay Writing Toolkit', '$7')">Buy</button>
+      </div>
+    </div>
+
+    <div class="guide-row">
+      <div class="guide-main">
+        <h3>DBQ Mastery Guide</h3>
+        <p>Step-by-step framework for the Document-Based Question, with sourcing strategies, contextualization tips, and a scored sample response.</p>
+      </div>
+      <div class="guide-right">
+        <span class="guide-price">$9</span>
+        <button class="btn-buy" onclick="openModal('DBQ Mastery Guide', '$9')">Buy</button>
+      </div>
+    </div>
+
+    <div class="guide-row">
+      <div class="guide-main">
+        <h3>AP US History Period Review</h3>
+        <p>All 9 periods condensed into 20 pages: key events, themes, vocabulary, and the people you actually need to know.</p>
+      </div>
+      <div class="guide-right">
+        <span class="guide-price">$10</span>
+        <button class="btn-buy" onclick="openModal('AP US History Period Review', '$10')">Buy</button>
+      </div>
+    </div>
+
+    <div class="guide-row">
+      <div class="guide-main">
+        <h3>Calculus 1 Formula Sheet</h3>
+        <p>Every derivative rule, limit law, and key theorem organized on two pages. Clear enough to actually use during a study session, not just stare at.</p>
+      </div>
+      <div class="guide-right">
+        <span class="guide-price">$5</span>
+        <button class="btn-buy" onclick="openModal('Calculus 1 Formula Sheet', '$5')">Buy</button>
+      </div>
+    </div>
+
+    <div class="guide-row">
+      <div class="guide-main">
+        <h3>Calculus 2 Integration Guide</h3>
+        <p>All the major integration techniques with worked examples — u-substitution, integration by parts, trig substitution, partial fractions, and series convergence tests.</p>
+      </div>
+      <div class="guide-right">
+        <span class="guide-price">$9</span>
+        <button class="btn-buy" onclick="openModal('Calculus 2 Integration Guide', '$9')">Buy</button>
+      </div>
+    </div>
+
+    <div class="guide-row">
+      <div class="guide-main">
+        <h3>AP History Bundle — DBQ Guide + Period Review</h3>
+        <p>Both AP history guides together. Save $4 versus buying separately.</p>
+      </div>
+      <div class="guide-right">
+        <span class="guide-price">$15</span>
+        <button class="btn-buy" onclick="openModal('AP History Bundle', '$15')">Buy</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AVAILABILITY -->
+<section id="availability">
+  <div class="avail-wrap">
+    <div class="section-header">
+      <h2>Current availability</h2>
+      <p>Sessions are 60 minutes, held over Zoom or Google Meet. Times are Eastern. I update this weekly.</p>
+    </div>
+
+    <div class="avail-grid">
+      <div class="avail-col">
+        <h3>Monday</h3>
+        <div class="slot"><span class="slot-time">4:00 – 5:00 pm</span><span class="slot-open">Open</span></div>
+        <div class="slot"><span class="slot-time">5:00 – 6:00 pm</span><span class="slot-open">Open</span></div>
+        <div class="slot"><span class="slot-time">6:00 – 7:00 pm</span><span class="slot-taken">Booked</span></div>
+      </div>
+      <div class="avail-col">
+        <h3>Wednesday</h3>
+        <div class="slot"><span class="slot-time">3:30 – 4:30 pm</span><span class="slot-taken">Booked</span></div>
+        <div class="slot"><span class="slot-time">4:30 – 5:30 pm</span><span class="slot-open">Open</span></div>
+        <div class="slot"><span class="slot-time">5:30 – 6:30 pm</span><span class="slot-open">Open</span></div>
+      </div>
+      <div class="avail-col">
+        <h3>Thursday</h3>
+        <div class="slot"><span class="slot-time">4:00 – 5:00 pm</span><span class="slot-open">Open</span></div>
+        <div class="slot"><span class="slot-time">5:00 – 6:00 pm</span><span class="slot-taken">Booked</span></div>
+        <div class="slot"><span class="slot-time">6:00 – 7:00 pm</span><span class="slot-open">Open</span></div>
+      </div>
+      <div class="avail-col">
+        <h3>Saturday</h3>
+        <div class="slot"><span class="slot-time">10:00 – 11:00 am</span><span class="slot-open">Open</span></div>
+        <div class="slot"><span class="slot-time">11:00 am – 12:00 pm</span><span class="slot-open">Open</span></div>
+        <div class="slot"><span class="slot-time">1:00 – 2:00 pm</span><span class="slot-taken">Booked</span></div>
+      </div>
+    </div>
+
+    <p class="avail-note">Need a different time? <a href="#book">Send me a message</a> and I'll see what I can do.</p>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book">
+  <div class="book-wrap">
+    <div class="book-intro">
+      <h2>Book a session</h2>
+      <p>Fill this out and I'll follow up within 24 hours to confirm your time and send a meeting link. First session includes a free 10-minute check-in so we can figure out where to focus.</p>
+    </div>
+
+    <div class="success-msg" id="bookSuccess">
+      Got it — I'll be in touch within 24 hours.
+    </div>
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="fname">First name</label>
+        <input type="text" id="fname" placeholder="Alex"/>
+      </div>
+      <div class="form-field">
+        <label for="lname">Last name</label>
+        <input type="text" id="lname" placeholder="Smith"/>
+      </div>
+      <div class="form-field full">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="alex@email.com"/>
+      </div>
+      <div class="form-field full">
+        <label for="subject">Subject</label>
+        <select id="subject">
+          <option value="">Select a subject…</option>
+          <option>English</option>
+          <option>AP World History</option>
+          <option>AP US History</option>
+          <option>Algebra or Pre-calculus</option>
+          <option>Calculus 1</option>
+          <option>Calculus 2</option>
+        </select>
+      </div>
+      <div class="form-field full">
+        <label for="preferred">Preferred day and time</label>
+        <input type="text" id="preferred" placeholder="e.g. Monday after 4pm, or Saturday morning"/>
+      </div>
+      <div class="form-field full">
+        <label for="notes">Anything I should know?</label>
+        <textarea id="notes" placeholder="Upcoming test, topics you're stuck on, grade level — whatever's useful"></textarea>
+      </div>
+    </div>
+    <button class="form-submit" onclick="submitBooking()">Send request</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Your Name — Tutoring</span>
+  <span class="footer-right">Questions? <a href="mailto:hello@example.com">hello@example.com</a></span>
+</footer>
+
+<!-- PURCHASE MODAL -->
+<div class="modal-overlay" id="purchaseModal" onclick="closeModalBg(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <h3 id="modalTitle"></h3>
+    <p class="modal-sub" id="modalSub"></p>
+    <div class="modal-success" id="modalSuccess">Request received — I'll email you the PDF and payment link shortly.</div>
+    <input type="text"  id="modalName"  placeholder="Your name"/>
+    <input type="email" id="modalEmail" placeholder="Your email address"/>
+    <button class="modal-submit" onclick="submitPurchase()">Send request</button>
+  </div>
+</div>
+
+<script>
+  let _guide = '', _price = '';
+
+  function openModal(title, price) {
+    _guide = title; _price = price;
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalSub').textContent =
+      price + ' · PDF download. Leave your email and I\'ll send the file and a payment link within a few hours.';
+    document.getElementById('modalSuccess').style.display = 'none';
+    document.getElementById('modalName').value  = '';
+    document.getElementById('modalEmail').value = '';
+    document.getElementById('purchaseModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('purchaseModal').classList.remove('open');
+  }
+
+  function closeModalBg(e) {
+    if (e.target.id === 'purchaseModal') closeModal();
+  }
+
+  function submitPurchase() {
+    const name  = document.getElementById('modalName').value.trim();
+    const email = document.getElementById('modalEmail').value.trim();
+    if (!name || !email) { alert('Please fill in both fields.'); return; }
+    document.getElementById('modalSuccess').style.display = 'block';
+    setTimeout(closeModal, 2600);
+  }
+
+  function submitBooking() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subj  = document.getElementById('subject').value;
+    if (!fname || !email || !subj) {
+      alert('Please fill in your name, email, and subject.'); return;
+    }
+    const s = document.getElementById('bookSuccess');
+    s.style.display = 'block';
+    s.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
